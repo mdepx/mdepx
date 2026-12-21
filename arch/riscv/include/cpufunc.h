@@ -38,7 +38,7 @@ intr_disable(void)
 
 	__asm __volatile(
 		"csrrci %0, sstatus, %1"
-		: "=&r" (reg) : "i" (SSTATUS_SIE)
+		: "=&r" (reg) : "i" (SSTATUS_SIE) : "memory"
 	);
 
 	return (reg & (SSTATUS_SIE));
@@ -50,7 +50,7 @@ intr_restore(register_t reg)
 
 	__asm __volatile(
 		"csrs sstatus, %0"
-		:: "r" (reg)
+		:: "r" (reg) : "memory"
 	);
 }
 
@@ -60,7 +60,7 @@ intr_enable(void)
 
 	__asm __volatile(
 		"csrsi sstatus, %0"
-		:: "i" (SSTATUS_SIE)
+		:: "i" (SSTATUS_SIE) : "memory"
 	);
 }
 
@@ -73,7 +73,7 @@ intr_disable(void)
 
 	__asm __volatile(
 		"csrrci %0, mstatus, %1"
-		: "=&r" (reg) : "i" (MSTATUS_MIE)
+		: "=&r" (reg) : "i" (MSTATUS_MIE) : "memory"
 	);
 
 	return (reg & (MSTATUS_MIE));
@@ -85,7 +85,7 @@ intr_restore(register_t reg)
 
 	__asm __volatile(
 		"csrs mstatus, %0"
-		:: "r" (reg)
+		:: "r" (reg) : "memory"
 	);
 }
 
@@ -95,7 +95,7 @@ intr_enable(void)
 
 	__asm __volatile(
 		"csrsi mstatus, %0"
-		:: "i" (MSTATUS_MIE)
+		:: "i" (MSTATUS_MIE) : "memory"
 	);
 }
 
